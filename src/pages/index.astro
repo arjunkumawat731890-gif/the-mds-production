@@ -1,19 +1,145 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="THE MDS PRODUCTION | Candid & Cinematic">
+    <!-- Navbar -->
+    <nav class="p-6 flex justify-between items-center bg-black/95 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-900">
+        <h1 class="text-2xl font-bold tracking-widest text-red-600">THE MDS PRODUCTION</h1>
+
+        <!-- Desktop Menu -->
+        <div class="space-x-8 hidden md:flex text-sm uppercase tracking-wide font-semibold">
+            <a href="#home" class="hover:text-red-500 transition duration-300 no-underline">Home</a>
+            <a href="#services" class="hover:text-red-500 transition duration-300 no-underline">Services</a>
+            <a href="#portfolio" class="hover:text-red-500 transition duration-300 no-underline">Portfolio</a>
+            <a href="#contact" class="hover:text-red-500 transition duration-300 no-underline">Contact</a>
+        </div>
+
+        <!-- Mobile Hamburger Icon -->
+        <button id="mobile-menu-btn" class="md:hidden text-2xl text-white focus:outline-none cursor-pointer">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden bg-black border-b border-zinc-900 sticky top-[80px] z-40 w-full flex-col text-center space-y-4 py-6 md:hidden uppercase font-semibold text-sm">
+        <a href="#home" class="mobile-link hover:text-red-500 block no-underline">Home</a>
+        <a href="#services" class="mobile-link hover:text-red-500 block no-underline">Services</a>
+        <a href="#portfolio" class="mobile-link hover:text-red-500 block no-underline">Portfolio</a>
+        <a href="#contact" class="mobile-link hover:text-red-500 block no-underline">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-[90vh] flex flex-col justify-center items-center text-center px-4">
+        <h2 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">WE CREATE <span class="text-red-600">CINEMATIC</span> MAGIC</h2>
+        <p class="text-xl md:text-2xl text-gray-300 mb-10">Candid | Cinematic | Films | Series | Music Albums</p>
+        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+            <a href="https://wa.me/919784624976" target="_blank" class="bg-red-600 px-8 py-3 rounded-full font-bold hover:bg-red-700 transition duration-300 shadow-[0_0_15px_rgba(220,38,38,0.5)] no-underline text-center">Book A Shoot</a>
+            <a href="#portfolio" class="border-2 border-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-black transition duration-300 no-underline text-center">View Work</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 px-6 md:px-12 text-center bg-[#050505]">
+        <h3 class="text-4xl font-bold mb-4 tracking-wide">OUR EXPERTISE</h3>
+        <div class="w-24 h-1 bg-red-600 mx-auto mb-16"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+            <div class="card p-10 bg-zinc-900/50 rounded-2xl backdrop-blur-sm">
+                <i class="fas fa-camera text-5xl text-red-600 mb-6"></i>
+                <h4 class="text-2xl font-bold mb-3">Candid & Wedding</h4>
+                <p class="text-gray-400 leading-relaxed">Capturing your real emotions and special moments in a purely cinematic way.</p>
+            </div>
+            <div class="card p-10 bg-zinc-900/50 rounded-2xl backdrop-blur-sm">
+                <i class="fas fa-film text-5xl text-red-600 mb-6"></i>
+                <h4 class="text-2xl font-bold mb-3">Films & Series</h4>
+                <p class="text-gray-400 leading-relaxed">High-end storytelling and production for short films and web series.</p>
+            </div>
+            <div class="card p-10 bg-zinc-900/50 rounded-2xl backdrop-blur-sm">
+                <i class="fas fa-music text-5xl text-red-600 mb-6"></i>
+                <h4 class="text-2xl font-bold mb-3">Music Albums</h4>
+                <p class="text-gray-400 leading-relaxed">Professional music video production bringing visual life to your tracks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 md:px-12 text-center bg-black">
+        <h3 class="text-4xl font-bold mb-4 tracking-wide">FEATURED WORK</h3>
+        <div class="w-24 h-1 bg-red-600 mx-auto mb-16"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            <!-- Portfolio Item 1 -->
+            <div class="group relative overflow-hidden rounded-xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1511899750625-9a842f4c92b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Wedding" class="w-full h-72 object-cover transform group-hover:scale-110 transition duration-700 ease-in-out" />
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center">
+                    <h5 class="text-2xl font-bold text-red-500 mb-2">Royal Wedding</h5>
+                    <p class="text-sm text-gray-300 border border-white px-4 py-2 hover:bg-white hover:text-black transition">Watch Film</p>
+                </div>
+            </div>
+            <!-- Portfolio Item 2 -->
+            <div class="group relative overflow-hidden rounded-xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Short Film" class="w-full h-72 object-cover transform group-hover:scale-110 transition duration-700 ease-in-out" />
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center">
+                    <h5 class="text-2xl font-bold text-red-500 mb-2">Short Film</h5>
+                    <p class="text-sm text-gray-300 border border-white px-4 py-2 hover:bg-white hover:text-black transition">Watch Trailer</p>
+                </div>
+            </div>
+            <!-- Portfolio Item 3 -->
+            <div class="group relative overflow-hidden rounded-xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Music Video" class="w-full h-72 object-cover transform group-hover:scale-110 transition duration-700 ease-in-out" />
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center">
+                    <h5 class="text-2xl font-bold text-red-500 mb-2">Music Album</h5>
+                    <p class="text-sm text-gray-300 border border-white px-4 py-2 hover:bg-white hover:text-black transition">Play Video</p>
+                </div>
+            </div>
+            <!-- Portfolio Item 4 - Instagram Reel -->
+            <a href="https://www.instagram.com/reel/DIYj_aMvPW_/?igsh=MWZ3cmU5b3k1dmpubA==" target="_blank" class="group relative overflow-hidden rounded-xl cursor-pointer block no-underline">
+                <img src="https://images.unsplash.com/photo-1511899750625-9a842f4c92b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Wedding Reel" class="w-full h-72 object-cover transform group-hover:scale-110 transition duration-700 ease-in-out" />
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center">
+                    <h5 class="text-2xl font-bold text-red-500 mb-2">New Project</h5>
+                    <p class="text-sm text-gray-300 border border-white px-4 py-2 hover:bg-white hover:text-black transition">Watch on Instagram</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-zinc-950 py-16 text-center border-t border-zinc-900">
+        <h3 class="text-3xl font-bold tracking-widest text-red-600 mb-2">THE MDS PRODUCTION</h3>
+        <p class="text-gray-400 mb-8">Let's create something unforgettable.</p>
+
+        <a href="mailto:info@themdsproduction.com" class="text-xl font-semibold hover:text-red-500 transition block mb-2 no-underline">info@themdsproduction.com</a>
+        <p class="text-lg text-gray-300 mb-8">+91 98765 43210</p>
+
+        <div class="flex justify-center space-x-8 text-2xl">
+            <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-red-600 hover:text-white transition duration-300 no-underline"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-red-600 hover:text-white transition duration-300 no-underline"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center hover:bg-red-600 hover:text-white transition duration-300 no-underline"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p class="mt-12 text-sm text-gray-600">&copy; 2025 THE MDS PRODUCTION. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919784624976" target="_blank" class="fixed bottom-5 right-5 bg-[#25D366] text-white w-[60px] h-[60px] rounded-full flex items-center justify-center text-3xl shadow-[0_5px_15px_rgba(0,0,0,0.3)] z-[999] no-underline hover:opacity-90">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn?.addEventListener('click', () => {
+            menu?.classList.toggle('hidden');
+            menu?.classList.toggle('flex');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu?.classList.add('hidden');
+                menu?.classList.remove('flex');
+            });
+        });
+    </script>
 </Layout>
